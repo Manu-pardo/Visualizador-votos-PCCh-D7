@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elecciones D7 - PCCh Heatmap</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header>
+                <h1>Distrito 7</h1>
+                <h2>Resultados Electorales PCCh</h2>
+            </header>
+
+            <div class="controls">
+                <label for="election-select" class="control-label">Seleccionar Elección</label>
+                <select id="election-select" class="election-dropdown">
+                    <option value="votos_pres1">Presidencial 1ª Vuelta (Jeannette Jara)</option>
+                    <option value="votos_pres2">Presidencial 2ª Vuelta (Jeannette Jara)</option>
+                    <option value="votos_sen">Senadores (Karol Cariola)</option>
+                    <option value="votos_dip">Diputados (Luis Cuello)</option>
+                </select>
+            </div>
+            
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-label">Candidatura Mostrada</span>
+                    <span class="stat-value highlight" id="candidate-name">Jeannette Jara</span>
+                </div>
+                
+                <div class="info-text">
+                    <p>Este mapa interactivo muestra la distribución de votos por distrito censal para las candidaturas del Partido Comunista de Chile en el Distrito Electoral Número 7.</p>
+                </div>
+                
+                <div class="legend-container">
+                    <h3>Densidad de Votos</h3>
+                    <div class="legend">
+                        <div class="legend-gradient"></div>
+                        <div class="legend-labels">
+                            <span>0</span>
+                            <span>Mayor Concentración</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend-container">
+                    <h3>Locales de Votación</h3>
+                    <div class="legend-item">
+                        <span class="local-icon"></span>
+                        <span>Ubicación de Locales</span>
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                <p>Datos proporcionados para análisis estratégico.</p>
+                <button id="download-pdf" class="btn-primary" style="margin-top: 15px;">Descargar PDF</button>
+            </footer>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-wrapper">
+            <div id="map"></div>
+            <!-- Loading overlay -->
+            <div id="loading" class="loading-overlay">
+                <div class="spinner"></div>
+                <p>Cargando datos espaciales...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- html2pdf JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
